@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"time"
 
 	"github.com/ilyakaznacheev/cleanenv"
 )
@@ -18,6 +19,18 @@ type Config struct {
 	Env         string `json:"env" validate:"true"`
 	StoragePath string `json:"strorage_path" validate:"true"`
 	HTTPServer  HTTPServer
+	MYSQL       MYSQL
+}
+
+type MYSQL struct {
+	Host            string        `json:"host" validate:"true"`
+	Port            int           `json:"port"`
+	User            string        `json:"user"`
+	Password        string        `json:"password"`
+	Database        string        `json:"database"`
+	MaxOpenConns    int           `json:"max_open_conns"`
+	MaxIdleConns    int           `json:"max_idle_conns"`
+	ConnMaxLifetime time.Duration `json:"conn_max_lifetime"`
 }
 
 func MustLoad() *Config {
